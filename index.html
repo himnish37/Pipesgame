@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipes — Flow Maze</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>PIPES</h1>
+      </div>
+
+      <div class="difficulty-group" role="tablist" aria-label="Difficulty">
+        <button class="diff-btn active" data-difficulty="easy" role="tab" aria-selected="true">Easy</button>
+        <button class="diff-btn" data-difficulty="medium" role="tab" aria-selected="false">Medium</button>
+        <button class="diff-btn" data-difficulty="hard" role="tab" aria-selected="false">Hard</button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Game stats">
+      <div class="stat-card">
+        <span class="stat-label">Circles</span>
+        <span class="stat-value"><span id="filled-count">0</span> / <span id="total-count">16</span></span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Moves</span>
+        <span class="stat-value" id="moves-count">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="timer-display">00:00</span>
+      </div>
+    </section>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <section class="board-shell">
+      <div class="board-stage">
+        <div class="board-grid" id="board-grid" aria-label="Pipes puzzle board"></div>
+        <div class="port port-inlet" id="port-inlet" aria-label="Liquid entry"></div>
+        <div class="port port-outlet" id="port-outlet" aria-label="Liquid exit"></div>
+      </div>
+    </section>
+
+    <p class="status-banner" id="status-banner" aria-live="polite">
+      Route the single stream through every circle to the exit.
+    </p>
+
+    <footer class="controls">
+      <button class="ctrl-btn" id="btn-new" type="button">New Puzzle</button>
+      <button class="ctrl-btn" id="btn-reset" type="button">Reset</button>
+      <button class="ctrl-btn accent" id="btn-hint" type="button">Hint</button>
+      <button class="ctrl-btn icon-btn" id="btn-sound" type="button" aria-label="Toggle sound" title="Toggle sound">
+        Sound: ON
+      </button>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="win-modal" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card">
+      <div class="win-badge">FLOW COMPLETE</div>
+      <h2 id="win-title">Maze Solved</h2>
+      <p class="win-stats" id="win-stats"></p>
+      <button class="ctrl-btn accent full-width" id="btn-play-again" type="button">Next Puzzle</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
